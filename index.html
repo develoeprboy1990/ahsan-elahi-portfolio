@@ -10,39 +10,42 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --navy: #0f1b35;
-    --navy2: #162040;
-    --orange: #f07020;
-    --orange2: #ff8533;
+    --navy: #1c3a5f;
+    --navy-deep: #163250;
+    --orange: #e56b1c;
+    --orange2: #f07828;
+    --page: #f4f7fb;
+    --page-alt: #eaf0f7;
+    --card: #ffffff;
+    --text: #1a2c45;
+    --muted: #5d6e86;
+    --line: rgba(28, 58, 95, 0.1);
     --white: #ffffff;
-    --gray: #8a9bb8;
-    --light: #e8edf6;
-    --card: #1a2a4a;
-    --card2: #1e3050;
   }
 
   body {
     font-family: 'Inter', sans-serif;
-    background: var(--navy);
-    color: var(--white);
+    background: var(--page);
+    color: var(--text);
     width: 1200px;
     margin: 0 auto;
   }
 
   /* ── HERO ── */
   .hero {
-    background: linear-gradient(135deg, #0f1b35 0%, #162a50 50%, #0f1b35 100%);
+    background: linear-gradient(135deg, #1c3a5f 0%, #2a5280 50%, #1c3a5f 100%);
     padding: 56px 60px 48px;
     position: relative;
     overflow: hidden;
     border-bottom: 3px solid var(--orange);
+    color: var(--white);
   }
   .hero::before {
     content: '';
     position: absolute;
     top: -80px; right: -80px;
     width: 380px; height: 380px;
-    background: radial-gradient(circle, rgba(240,112,32,0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(240,112,32,0.22) 0%, transparent 70%);
     border-radius: 50%;
   }
   .hero::after {
@@ -50,7 +53,7 @@
     position: absolute;
     bottom: -60px; left: 30%;
     width: 240px; height: 240px;
-    background: radial-gradient(circle, rgba(240,112,32,0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(240,112,32,0.12) 0%, transparent 70%);
     border-radius: 50%;
   }
 
@@ -82,14 +85,14 @@
   .hero-title {
     font-size: 17px;
     font-weight: 400;
-    color: var(--gray);
+    color: rgba(255,255,255,0.72);
     margin-bottom: 20px;
     letter-spacing: 0.3px;
   }
-  .hero-title strong { color: var(--light); font-weight: 600; }
+  .hero-title strong { color: var(--white); font-weight: 600; }
   .hero-tagline {
     font-size: 13.5px;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.68);
     font-style: italic;
     border-left: 3px solid var(--orange);
     padding-left: 14px;
@@ -114,7 +117,7 @@
   .contact-list { list-style: none; }
   .contact-list li {
     font-size: 12.5px;
-    color: var(--gray);
+    color: rgba(255,255,255,0.65);
     margin-bottom: 7px;
     display: flex; align-items: center; justify-content: flex-end; gap: 8px;
   }
@@ -122,7 +125,7 @@
     color: var(--orange);
     font-size: 13px;
   }
-  .contact-list li span { color: var(--light); }
+  .contact-list li span { color: rgba(255,255,255,0.92); }
 
   /* ── SECTION LABEL ── */
   .section-label {
@@ -142,15 +145,16 @@
   }
 
   /* ── WHY HIRE ── */
-  .why-section { padding: 44px 60px; background: var(--navy2); }
+  .why-section { padding: 44px 60px; background: var(--page-alt); }
   .why-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
   .why-card {
     background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 20px 16px;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 4px 14px rgba(28, 58, 95, 0.06);
   }
   .why-card::before {
     content: '';
@@ -161,20 +165,21 @@
     border-radius: 12px 12px 0 0;
   }
   .why-icon { font-size: 24px; margin-bottom: 10px; }
-  .why-title { font-size: 12.5px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
-  .why-desc { font-size: 11px; color: var(--gray); line-height: 1.5; }
+  .why-title { font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .why-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
 
   /* ── SERVICES ── */
-  .services-section { padding: 44px 60px; background: var(--navy); }
+  .services-section { padding: 44px 60px; background: var(--page); }
   .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .service-card {
-    background: var(--card2);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: 14px;
     padding: 26px 22px;
     transition: all 0.2s;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 4px 14px rgba(28, 58, 95, 0.06);
   }
   .service-card::after {
     content: '';
@@ -184,33 +189,34 @@
     background: linear-gradient(90deg, var(--orange), transparent);
   }
   .service-emoji { font-size: 30px; margin-bottom: 14px; display: block; }
-  .service-name { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+  .service-name { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
   .service-tags { display: flex; flex-wrap: wrap; gap: 5px; }
   .service-tag {
     font-size: 10px;
-    background: rgba(240,112,32,0.12);
-    color: var(--orange2);
+    background: rgba(229,107,28,0.12);
+    color: var(--orange);
     padding: 3px 9px;
     border-radius: 20px;
     font-weight: 500;
   }
 
   /* ── PROJECTS ── */
-  .projects-section { padding: 44px 60px; background: var(--navy2); }
+  .projects-section { padding: 44px 60px; background: var(--page-alt); }
   .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .project-card {
     background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 20px;
     position: relative;
+    box-shadow: 0 4px 14px rgba(28, 58, 95, 0.06);
   }
   .project-num {
     position: absolute;
     top: 16px; right: 16px;
     font-size: 28px;
     font-weight: 900;
-    color: rgba(240,112,32,0.1);
+    color: rgba(229,107,28,0.18);
     font-family: 'Space Grotesk', sans-serif;
   }
   .project-client {
@@ -221,26 +227,27 @@
     color: var(--orange);
     margin-bottom: 6px;
   }
-  .project-name { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; line-height: 1.3; }
-  .project-desc { font-size: 11.5px; color: var(--gray); line-height: 1.55; margin-bottom: 10px; }
+  .project-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
+  .project-desc { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
   .project-tech { display: flex; flex-wrap: wrap; gap: 5px; }
   .tech-tag {
     font-size: 10px;
-    background: rgba(255,255,255,0.07);
-    color: var(--light);
+    background: rgba(28, 58, 95, 0.07);
+    color: var(--navy);
     padding: 3px 9px;
     border-radius: 4px;
     font-weight: 500;
   }
 
   /* ── SKILLS ── */
-  .skills-section { padding: 44px 60px; background: var(--navy); }
+  .skills-section { padding: 44px 60px; background: var(--page); }
   .skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
   .skill-group {
     background: var(--card);
-    border: 1px solid rgba(255,255,255,0.07);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 20px 18px;
+    box-shadow: 0 4px 14px rgba(28, 58, 95, 0.06);
   }
   .skill-group-title {
     font-size: 11px;
@@ -254,7 +261,7 @@
   }
   .skill-item {
     font-size: 11.5px;
-    color: var(--gray);
+    color: var(--muted);
     padding: 4px 0;
     display: flex; align-items: center; gap: 7px;
   }
@@ -268,35 +275,36 @@
   }
 
   /* ── EXPERIENCE ── */
-  .exp-section { padding: 44px 60px; background: var(--navy2); }
+  .exp-section { padding: 44px 60px; background: var(--page-alt); }
   .exp-timeline { display: flex; flex-direction: column; gap: 0; }
   .exp-row {
     display: grid;
     grid-template-columns: 120px 180px 200px 1fr;
     align-items: center;
     padding: 14px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid var(--line);
     gap: 20px;
   }
   .exp-row:last-child { border-bottom: none; }
   .exp-year { font-size: 12px; font-weight: 700; color: var(--orange); font-family: 'Space Grotesk', sans-serif; }
-  .exp-company { font-size: 12px; font-weight: 600; color: var(--white); }
-  .exp-role { font-size: 11.5px; color: var(--gray); }
-  .exp-work { font-size: 11px; color: rgba(138,155,184,0.7); }
+  .exp-company { font-size: 12px; font-weight: 600; color: var(--text); }
+  .exp-role { font-size: 11.5px; color: var(--muted); }
+  .exp-work { font-size: 11px; color: #7a8aa0; }
 
   /* ── DESIGN PORTFOLIO ── */
-  .design-section { padding: 44px 60px; background: var(--navy); }
+  .design-section { padding: 44px 60px; background: var(--page); }
   .design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .design-card {
-    background: var(--card2);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: 10px;
     padding: 16px 18px;
     display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(28, 58, 95, 0.06);
   }
   .design-info {}
   .design-type { font-size: 9.5px; color: var(--orange); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
-  .design-name { font-size: 13px; font-weight: 600; color: var(--white); }
+  .design-name { font-size: 13px; font-weight: 600; color: var(--text); }
   .design-arrow {
     width: 30px; height: 30px;
     background: rgba(240,112,32,0.15);
@@ -310,14 +318,15 @@
   /* ── CTA ── */
   .cta-section {
     padding: 40px 60px;
-    background: linear-gradient(135deg, #1a3060 0%, #0f1b35 100%);
+    background: linear-gradient(135deg, #2a5280 0%, #1c3a5f 100%);
     border-top: 3px solid var(--orange);
     display: flex; align-items: center; justify-content: space-between;
+    color: var(--white);
   }
   .cta-left {}
   .cta-heading { font-size: 22px; font-weight: 800; margin-bottom: 6px; font-family: 'Space Grotesk', sans-serif; }
-  .cta-heading span { color: var(--orange); }
-  .cta-sub { font-size: 13px; color: var(--gray); }
+  .cta-heading span { color: var(--orange2); }
+  .cta-sub { font-size: 13px; color: rgba(255,255,255,0.7); }
   .cta-right { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
   .cta-btn {
     background: var(--orange);
@@ -330,8 +339,8 @@
     letter-spacing: 0.3px;
   }
   .cta-links { display: flex; gap: 20px; }
-  .cta-link { font-size: 11.5px; color: var(--gray); }
-  .cta-link span { color: var(--light); }
+  .cta-link { font-size: 11.5px; color: rgba(255,255,255,0.65); }
+  .cta-link span { color: rgba(255,255,255,0.92); }
 </style>
 </head>
 <body>
