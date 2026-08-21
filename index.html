@@ -77,11 +77,12 @@
   }
   .hero-name {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 58px;
+    font-size: 48px;
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -1px;
     margin-bottom: 10px;
+    white-space: nowrap;
   }
   .hero-name span { color: var(--orange); }
   .hero-title {
@@ -103,18 +104,40 @@
   }
 
   .hero-right { text-align: right; }
+  .hero-photo-wrap {
+    position: relative;
+    width: 156px;
+    height: 156px;
+    margin-left: auto;
+    margin-bottom: 18px;
+  }
+  .hero-photo {
+    width: 156px;
+    height: 156px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 12%;
+    border: 3px solid var(--orange);
+    box-shadow: 0 0 0 5px rgba(240,112,32,0.18);
+    display: block;
+    background: #12233f;
+  }
   .hero-exp {
+    position: absolute;
+    right: -8px;
+    bottom: -4px;
     background: var(--orange);
     color: white;
-    width: 110px; height: 110px;
+    width: 70px; height: 70px;
     border-radius: 50%;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    margin-left: auto; margin-bottom: 20px;
-    box-shadow: 0 0 40px rgba(240,112,32,0.4);
+    margin: 0;
+    box-shadow: 0 0 20px rgba(240,112,32,0.45);
+    border: 3px solid #1c3a5f;
   }
-  .hero-exp-num { font-size: 38px; font-weight: 800; line-height: 1; }
-  .hero-exp-label { font-size: 10px; font-weight: 600; letter-spacing: 1px; opacity: 0.9; }
+  .hero-exp-num { font-size: 22px; font-weight: 800; line-height: 1; }
+  .hero-exp-label { font-size: 8px; font-weight: 600; letter-spacing: 1px; opacity: 0.9; }
 
   .hero-wa {
     display: inline-flex;
@@ -152,6 +175,19 @@
   .contact-list li .icon {
     color: var(--orange);
     font-size: 13px;
+  }
+  .contact-list li .icon-in {
+    background: #0a66c2;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
   }
   .contact-list li span { color: rgba(255,255,255,0.92); }
 
@@ -254,6 +290,17 @@
     text-transform: uppercase;
     color: var(--orange);
     margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .project-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    object-fit: contain;
+    background: #101828;
+    flex-shrink: 0;
   }
   .project-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
   .project-desc { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
@@ -266,6 +313,25 @@
     border-radius: 4px;
     font-weight: 500;
   }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .project-link {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--orange);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(229,107,28,0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .project-link:hover { background: rgba(229,107,28,0.18); }
 
   /* ── SKILLS ── */
   .skills-section { padding: 44px 60px; background: var(--page); }
@@ -307,15 +373,39 @@
   .exp-timeline { display: flex; flex-direction: column; gap: 0; }
   .exp-row {
     display: grid;
-    grid-template-columns: 120px 180px 200px 1fr;
+    grid-template-columns: 110px 250px 180px 1fr;
     align-items: center;
     padding: 14px 0;
     border-bottom: 1px solid var(--line);
-    gap: 20px;
+    gap: 16px;
   }
   .exp-row:last-child { border-bottom: none; }
   .exp-year { font-size: 12px; font-weight: 700; color: var(--orange); font-family: 'Space Grotesk', sans-serif; }
-  .exp-company { font-size: 12px; font-weight: 600; color: var(--text); }
+  .exp-company {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .exp-logo-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #101828;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(28,58,95,0.12);
+  }
+  .exp-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
   .exp-role { font-size: 11.5px; color: var(--muted); }
   .exp-work { font-size: 11px; color: #7a8aa0; }
 
@@ -383,19 +473,23 @@
 <div class="hero">
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-badge">🇺🇸 Available for US Remote Projects</div>
-      <div class="hero-name">Ahsan<br><span>Elahi</span></div>
+      <div class="hero-badge">🌍 Available for Remote Projects Worldwide</div>
+      <div class="hero-name">Ahsan <span>Elahi</span></div>
       <div class="hero-title"><strong>Full Stack Web Developer</strong> &amp; AI Coding Specialist</div>
       <div class="hero-tagline">"I build ERP, POS, and SaaS products — using modern<br>development plus AI coding to ship faster and cleaner."</div>
     </div>
     <div class="hero-right">
-      <div class="hero-exp">
-        <div class="hero-exp-num">12+</div>
-        <div class="hero-exp-label">YRS EXP</div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="assets/photo/ahsan-elahi.jpeg" alt="Ahsan Elahi">
+        <div class="hero-exp">
+          <div class="hero-exp-num">12+</div>
+          <div class="hero-exp-label">YRS EXP</div>
+        </div>
       </div>
       <a class="hero-wa" href="https://wa.me/923479806600" target="_blank" rel="noopener noreferrer">💬 WhatsApp: wa.me/923479806600</a>
       <ul class="contact-list">
         <li><a href="mailto:mr.elahi.ehsan@gmail.com"><span class="icon">✉</span> <span>mr.elahi.ehsan@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/ahsan-elahi-0a728610b/" target="_blank" rel="noopener noreferrer"><span class="icon icon-in">in</span> <span>linkedin.com/in/ahsan-elahi</span></a></li>
         <li><a href="https://pixel-grafix.com" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> <span>pixel-grafix.com</span></a></li>
         <li><a href="https://github.com/develoeprboy1990" target="_blank" rel="noopener noreferrer"><span class="icon">💻</span> <span>github.com/develoeprboy1990</span></a></li>
       </ul>
@@ -405,7 +499,7 @@
 
 <!-- WHY HIRE ME -->
 <div class="why-section">
-  <div class="section-label">Why hire me — built for pittsburgh businesses</div>
+  <div class="section-label">Why hire me — trusted by businesses worldwide</div>
   <div class="why-grid">
     <div class="why-card">
       <div class="why-icon">🏆</div>
@@ -414,7 +508,7 @@
     </div>
     <div class="why-card">
       <div class="why-icon">🇺🇸</div>
-      <div class="why-title">US Market Ready</div>
+      <div class="why-title">Global Remote Ready</div>
       <div class="why-desc">Clients in USA, UK, Australia, Canada & Dubai — remote expert</div>
     </div>
     <div class="why-card">
@@ -494,43 +588,56 @@
   <div class="projects-grid">
     <div class="project-card">
       <div class="project-num">01</div>
-      <div class="project-client">🔥 Qatar / Gulf</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/eurofire.png" alt=""> 🔥 Qatar / Gulf</div>
       <div class="project-name">EuroFire / Seezo ERP</div>
       <div class="project-desc">Large Perfex CRM ERP: chart of accounts, GL, purchase invoices &amp; PO mapping, stock import/export, warehouse, HR/payroll, cheques, and project dashboards.</div>
       <div class="project-tech">
         <span class="tech-tag">PHP</span><span class="tech-tag">Perfex CRM</span><span class="tech-tag">Accounting</span><span class="tech-tag">MySQL</span>
       </div>
+      <div class="project-links">
+        <a class="project-link" href="https://eurofiregroup.com/" target="_blank" rel="noopener noreferrer">Client site ↗</a>
+      </div>
     </div>
     <div class="project-card">
       <div class="project-num">02</div>
-      <div class="project-client">💎 Peshawar, Pakistan</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/golden-jewellers-gj.png" alt=""> 💎 Peshawar, Pakistan</div>
       <div class="project-name">Golden Jewellers POS + Storefront</div>
       <div class="project-desc">Jewelry POS, Laravel admin, and Next.js public website. Gold/silver bar invoices, ratti-cut actual weight, mobile print, Urdu storefront, and live inventory.</div>
       <div class="project-tech">
         <span class="tech-tag">Laravel</span><span class="tech-tag">Next.js</span><span class="tech-tag">POS</span><span class="tech-tag">MySQL</span>
       </div>
+      <div class="project-links">
+        <a class="project-link" href="https://www.goldenjewellers.pk/" target="_blank" rel="noopener noreferrer">Live ↗ goldenjewellers.pk</a>
+      </div>
     </div>
     <div class="project-card">
       <div class="project-num">03</div>
-      <div class="project-client">🌐 Malaysia / Canada</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/gfg.png" alt=""> 🌐 Malaysia / Canada</div>
       <div class="project-name">AI-Integrated SaaS Platform</div>
-      <div class="project-desc">Scalable SaaS with automated chatbot workflows &amp; AI-powered business automation. Live: mycitizen.ca · ishare.my</div>
+      <div class="project-desc">Scalable SaaS with automated chatbot workflows &amp; AI-powered business automation.</div>
       <div class="project-tech">
         <span class="tech-tag">Laravel</span><span class="tech-tag">n8n</span><span class="tech-tag">OpenAI</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://mycitizen.ca/" target="_blank" rel="noopener noreferrer">Live ↗ mycitizen.ca</a>
+        <a class="project-link" href="https://ishare.my/" target="_blank" rel="noopener noreferrer">Live ↗ ishare.my</a>
       </div>
     </div>
     <div class="project-card">
       <div class="project-num">04</div>
-      <div class="project-client">📺 Australia</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/xtech.svg" alt=""> 📺 Australia</div>
       <div class="project-name">XMIS IPTV Management System</div>
       <div class="project-desc">Real IPTV platform with Admin, Reseller &amp; Customer panels. Integrated IMDb, TMDb &amp; Akamai token API for secure streaming.</div>
       <div class="project-tech">
         <span class="tech-tag">PHP</span><span class="tech-tag">Laravel</span><span class="tech-tag">REST APIs</span>
       </div>
+      <div class="project-links">
+        <a class="project-link" href="https://xtvplayer.com/" target="_blank" rel="noopener noreferrer">Company ↗ xtvplayer.com</a>
+      </div>
     </div>
     <div class="project-card">
       <div class="project-num">05</div>
-      <div class="project-client">💼 Australia</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/xtech.svg" alt=""> 💼 Australia</div>
       <div class="project-name">Perfex CRM + Support Board SaaS</div>
       <div class="project-desc">Custom CRM automation &amp; PHP-based live chat/ticketing SaaS with chatbot workflows for client communication.</div>
       <div class="project-tech">
@@ -539,29 +646,47 @@
     </div>
     <div class="project-card">
       <div class="project-num">06</div>
-      <div class="project-client">💰 Dubai, UAE</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/extensive-it.png" alt=""> 💰 Dubai, UAE</div>
       <div class="project-name">Accounting / HR / POS System</div>
       <div class="project-desc">Full-featured platform managing finances, payroll, employee records &amp; inventory for UAE market businesses.</div>
       <div class="project-tech">
         <span class="tech-tag">Laravel</span><span class="tech-tag">MySQL</span><span class="tech-tag">POS</span>
       </div>
+      <div class="project-links">
+        <a class="project-link" href="https://eits.ae/" target="_blank" rel="noopener noreferrer">Company ↗ eits.ae</a>
+      </div>
     </div>
     <div class="project-card">
       <div class="project-num">07</div>
-      <div class="project-client">🏭 Thailand</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/gis-hub.png" alt=""> 🗺️ Khyber Pakhtunkhwa</div>
+      <div class="project-name">GIS Hub — P&amp;D Department KPK</div>
+      <div class="project-desc">Centralized GIS web portal for the Government of Khyber Pakhtunkhwa: scheme listing, spatial dashboards, MIS, and planning/monitoring tools used for provincial development decisions.</div>
+      <div class="project-tech">
+        <span class="tech-tag">Laravel</span><span class="tech-tag">PHP</span><span class="tech-tag">GIS</span><span class="tech-tag">MySQL</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://pndkp.gov.pk/gis-hub/" target="_blank" rel="noopener noreferrer">Live ↗ pndkp.gov.pk/gis-hub</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">08</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/akits.png" alt=""> 🏭 Thailand</div>
       <div class="project-name">Supply Chain &amp; ERP Systems</div>
       <div class="project-desc">GEMNET ERP for gemstone industry &amp; Supply Chain Management System for the wholesale food sector.</div>
       <div class="project-tech">
         <span class="tech-tag">Laravel</span><span class="tech-tag">ERP</span><span class="tech-tag">MySQL</span>
       </div>
+      <div class="project-links">
+        <a class="project-link" href="https://www.pkteam.com/" target="_blank" rel="noopener noreferrer">Company ↗ pkteam.com</a>
+      </div>
     </div>
     <div class="project-card">
-      <div class="project-num">08</div>
-      <div class="project-client">🏛️ Pakistan Gov</div>
+      <div class="project-num">09</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/aursoft.png" alt=""> 🏛️ Pakistan Gov</div>
       <div class="project-name">Government Digital Systems</div>
-      <div class="project-desc">GIS web portal, Grievance Redressal, HR Portal &amp; Service Desk for KPK &amp; FATA Secretariat — large-scale public systems.</div>
+      <div class="project-desc">Grievance Redressal, HR Portal &amp; Service Desk for KPK &amp; FATA Secretariat — large-scale public systems beyond the GIS Hub platform.</div>
       <div class="project-tech">
-        <span class="tech-tag">PHP</span><span class="tech-tag">CodeIgniter</span><span class="tech-tag">GIS</span>
+        <span class="tech-tag">PHP</span><span class="tech-tag">CodeIgniter</span><span class="tech-tag">MySQL</span>
       </div>
     </div>
   </div>
@@ -615,43 +740,73 @@
   <div class="exp-timeline">
     <div class="exp-row">
       <div class="exp-year">2025 – 2026</div>
-      <div class="exp-company">EuroFire / Seezo</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/eurofire.png" alt="EuroFire"></span>
+        EuroFire / Seezo
+      </div>
       <div class="exp-role">Full Stack Developer</div>
       <div class="exp-work">Perfex CRM ERP: accounting, inventory, PO/stock, HR/payroll, project dashboards</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2025 – 2026</div>
-      <div class="exp-company">Golden Jewellers, Peshawar</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/golden-jewellers-gj.png" alt="Golden Jewellers"></span>
+        Golden Jewellers, Peshawar
+      </div>
       <div class="exp-role">Full Stack Developer</div>
       <div class="exp-work">Laravel POS, Next.js storefront, gold/silver invoices, inventory, mobile print</div>
     </div>
     <div class="exp-row">
+      <div class="exp-year">2020 – 2025</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/gis-hub.png" alt="GIS Hub"></span>
+        GIS Hub — P&amp;D Department KPK
+      </div>
+      <div class="exp-role">Assistant Web Developer</div>
+      <div class="exp-work">Laravel GIS portal, MIS dashboards, scheme listing, and spatial tools for provincial planning</div>
+    </div>
+    <div class="exp-row">
       <div class="exp-year">2024 – 2025</div>
-      <div class="exp-company">XTECH Global, Australia</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/xtech.svg" alt="XTECH Global"></span>
+        XTECH Global, Australia
+      </div>
       <div class="exp-role">Full Stack Developer (Remote)</div>
       <div class="exp-work">IPTV platform, SaaS systems, CRM customization</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2023 – 2024</div>
-      <div class="exp-company">GFG Property, Malaysia</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/gfg.png" alt="GFG Property"></span>
+        GFG Property, Malaysia
+      </div>
       <div class="exp-role">Full Stack Developer (Remote)</div>
       <div class="exp-work">IoT PWA, Directory listing sites, Loan systems</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2022 – 2023</div>
-      <div class="exp-company">Extensive IT, Dubai</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/extensive-it.png" alt="Extensive IT"></span>
+        Extensive IT, Dubai
+      </div>
       <div class="exp-role">Senior PHP/Laravel Dev (Remote)</div>
       <div class="exp-work">POS, HR Management, Accounting systems</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2019 – 2022</div>
-      <div class="exp-company">AKITS, Rawalpindi</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/akits.png" alt="AKITS"></span>
+        AKITS, Rawalpindi
+      </div>
       <div class="exp-role">Full Stack Dev & Team Leader</div>
       <div class="exp-work">ERP, Supply Chain, Gemnet Portal, Badge Buddies</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2013 – 2019</div>
-      <div class="exp-company">Multi-Biz / DGMM / Aursoft</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/aursoft.png" alt="Aursoft"></span>
+        Multi-Biz / DGMM / Aursoft
+      </div>
       <div class="exp-role">PHP Developer → Senior Dev</div>
       <div class="exp-work">Government systems, Hospital management, GIS portals</div>
     </div>
@@ -662,12 +817,13 @@
 <div class="cta-section">
   <div class="cta-left">
     <div class="cta-heading">Ready to work <span>together?</span></div>
-    <div class="cta-sub">Available for remote projects in Pittsburgh &amp; across the US market</div>
+    <div class="cta-sub">Available for remote projects worldwide — US, UK, Gulf, and beyond</div>
   </div>
   <div class="cta-right">
     <a class="cta-btn" href="https://wa.me/923479806600" target="_blank" rel="noopener noreferrer">💬 WhatsApp: wa.me/923479806600</a>
     <div class="cta-links">
       <a class="cta-link" href="mailto:mr.elahi.ehsan@gmail.com">✉ <span>mr.elahi.ehsan@gmail.com</span></a>
+      <a class="cta-link" href="https://www.linkedin.com/in/ahsan-elahi-0a728610b/" target="_blank" rel="noopener noreferrer">in <span>LinkedIn</span></a>
       <a class="cta-link" href="https://pixel-grafix.com" target="_blank" rel="noopener noreferrer">🌐 <span>pixel-grafix.com</span></a>
       <a class="cta-link" href="https://github.com/develoeprboy1990" target="_blank" rel="noopener noreferrer">💻 <span>github.com/develoeprboy1990</span></a>
     </div>
