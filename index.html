@@ -3,11 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahsan Elahi — Portfolio</title>
+<title>Ahsan Elahi — Full Stack Developer</title>
+<meta name="description" content="Full stack developer specializing in ERP, POS, and SaaS. 12+ years building production systems. Based in Pakistan (PKT). Available for remote projects worldwide.">
+<link rel="canonical" href="https://develoeprboy1990.github.io/ahsan-elahi-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahsan Elahi — Full Stack Developer">
+<meta property="og:description" content="ERP, POS, and SaaS specialist. 12+ years. Remote worldwide from Pakistan (PKT).">
+<meta property="og:url" content="https://develoeprboy1990.github.io/ahsan-elahi-portfolio/">
+<meta property="og:image" content="https://develoeprboy1990.github.io/ahsan-elahi-portfolio/assets/photo/ahsan-elahi.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ahsan Elahi — Full Stack Developer">
+<meta name="twitter:description" content="ERP, POS, and SaaS specialist. 12+ years. Remote worldwide from Pakistan (PKT).">
+<meta name="twitter:image" content="https://develoeprboy1990.github.io/ahsan-elahi-portfolio/assets/photo/ahsan-elahi.jpeg">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { overflow-x: hidden; }
 
   :root {
     --navy: #1c3a5f;
@@ -29,7 +41,8 @@
     font-family: 'Inter', sans-serif;
     background: var(--page);
     color: var(--text);
-    width: 1200px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
   }
 
@@ -89,10 +102,15 @@
     font-size: 17px;
     font-weight: 400;
     color: rgba(255,255,255,0.72);
-    margin-bottom: 20px;
+    margin-bottom: 8px;
     letter-spacing: 0.3px;
   }
   .hero-title strong { color: var(--white); font-weight: 600; }
+  .hero-base {
+    font-size: 13px;
+    color: rgba(255,255,255,0.62);
+    margin-bottom: 16px;
+  }
   .hero-tagline {
     font-size: 13.5px;
     color: rgba(255,255,255,0.68);
@@ -332,6 +350,14 @@
     border-radius: 20px;
   }
   .project-link:hover { background: rgba(229,107,28,0.18); }
+  .project-note {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(28, 58, 95, 0.07);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
 
   /* ── SKILLS ── */
   .skills-section { padding: 44px 60px; background: var(--page); }
@@ -465,6 +491,67 @@
   .cta-link { font-size: 11.5px; color: rgba(255,255,255,0.65); text-decoration: none; }
   .cta-link span { color: rgba(255,255,255,0.92); }
   .cta-link:hover span { text-decoration: underline; }
+
+  @media (max-width: 1100px) {
+    .hero { padding: 44px 32px 40px; }
+    .why-section, .services-section, .projects-section,
+    .skills-section, .exp-section { padding: 36px 32px; }
+    .cta-section { padding: 32px; }
+    .why-grid { grid-template-columns: repeat(3, 1fr); }
+    .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    .exp-row {
+      grid-template-columns: 100px minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .exp-work { grid-column: 2 / -1; }
+  }
+
+  @media (max-width: 860px) {
+    .hero-inner { gap: 28px; }
+    .hero-name { font-size: 40px; }
+    .why-grid, .services-grid, .projects-grid, .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .cta-links { flex-wrap: wrap; gap: 12px 16px; justify-content: flex-end; }
+  }
+
+  @media (max-width: 700px) {
+    .hero { padding: 32px 20px 28px; }
+    .hero-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .hero-badge { letter-spacing: 1px; }
+    .hero-name {
+      font-size: 34px;
+      white-space: normal;
+    }
+    .hero-right { text-align: left; width: 100%; }
+    .hero-photo-wrap { margin-left: 0; }
+    .contact-list li { justify-content: flex-start; }
+    .hero-tagline { max-width: none; }
+    .why-section, .services-section, .projects-section,
+    .skills-section, .exp-section { padding: 32px 20px; }
+    .why-grid, .services-grid, .projects-grid, .skills-grid {
+      grid-template-columns: 1fr;
+    }
+    .exp-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 16px 0;
+    }
+    .exp-work { grid-column: auto; }
+    .cta-section {
+      padding: 28px 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .cta-right { align-items: flex-start; width: 100%; }
+    .cta-btn, .hero-wa { max-width: 100%; }
+    .cta-links { justify-content: flex-start; flex-direction: column; gap: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -473,9 +560,10 @@
 <div class="hero">
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-badge">🌍 Available for Remote Projects Worldwide</div>
+      <div class="hero-badge">Available for Remote Projects Worldwide</div>
       <div class="hero-name">Ahsan <span>Elahi</span></div>
       <div class="hero-title"><strong>Full Stack Web Developer</strong> &amp; AI Coding Specialist</div>
+      <div class="hero-base">Based in Pakistan (PKT) · remote from any timezone</div>
       <div class="hero-tagline">"I build ERP, POS, and SaaS products — using modern<br>development plus AI coding to ship faster and cleaner."</div>
     </div>
     <div class="hero-right">
@@ -507,9 +595,9 @@
       <div class="why-desc">Enterprise, SaaS, CRM, ERP — I've built them all across industries</div>
     </div>
     <div class="why-card">
-      <div class="why-icon">🇺🇸</div>
+      <div class="why-icon">🌍</div>
       <div class="why-title">Global Remote Ready</div>
-      <div class="why-desc">Clients in USA, UK, Australia, Canada & Dubai — remote expert</div>
+      <div class="why-desc">Clients in UK, Australia, Canada, Gulf &amp; beyond — remote expert</div>
     </div>
     <div class="why-card">
       <div class="why-icon">⚡</div>
@@ -590,7 +678,7 @@
       <div class="project-num">01</div>
       <div class="project-client"><img class="project-logo" src="assets/logos/eurofire.png" alt=""> 🔥 Qatar / Gulf</div>
       <div class="project-name">EuroFire / Seezo ERP</div>
-      <div class="project-desc">Large Perfex CRM ERP: chart of accounts, GL, purchase invoices &amp; PO mapping, stock import/export, warehouse, HR/payroll, cheques, and project dashboards.</div>
+      <div class="project-desc">Accounting ERP for a Gulf contractor: invoices, bills, stock, payroll, and project payments — posted once, without double-counting.</div>
       <div class="project-tech">
         <span class="tech-tag">PHP</span><span class="tech-tag">Perfex CRM</span><span class="tech-tag">Accounting</span><span class="tech-tag">MySQL</span>
       </div>
@@ -602,7 +690,7 @@
       <div class="project-num">02</div>
       <div class="project-client"><img class="project-logo" src="assets/logos/golden-jewellers-gj.png" alt=""> 💎 Peshawar, Pakistan</div>
       <div class="project-name">Golden Jewellers POS + Storefront</div>
-      <div class="project-desc">Jewelry POS, Laravel admin, and Next.js public website. Gold/silver bar invoices, ratti-cut actual weight, mobile print, Urdu storefront, and live inventory.</div>
+      <div class="project-desc">Live jewelry POS and storefront: gold rates, old-gold purchase, staff payroll, and inventory-backed invoices.</div>
       <div class="project-tech">
         <span class="tech-tag">Laravel</span><span class="tech-tag">Next.js</span><span class="tech-tag">POS</span><span class="tech-tag">MySQL</span>
       </div>
@@ -612,15 +700,14 @@
     </div>
     <div class="project-card">
       <div class="project-num">03</div>
-      <div class="project-client"><img class="project-logo" src="assets/logos/gfg.png" alt=""> 🌐 Malaysia / Canada</div>
-      <div class="project-name">AI-Integrated SaaS Platform</div>
-      <div class="project-desc">Scalable SaaS with automated chatbot workflows &amp; AI-powered business automation.</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/gis-hub.png" alt=""> 🗺️ Khyber Pakhtunkhwa</div>
+      <div class="project-name">GIS Hub — P&amp;D Department KPK</div>
+      <div class="project-desc">Centralized GIS web portal for the Government of Khyber Pakhtunkhwa: scheme listing, spatial dashboards, MIS, and planning/monitoring tools used for provincial development decisions.</div>
       <div class="project-tech">
-        <span class="tech-tag">Laravel</span><span class="tech-tag">n8n</span><span class="tech-tag">OpenAI</span>
+        <span class="tech-tag">Laravel</span><span class="tech-tag">PHP</span><span class="tech-tag">GIS</span><span class="tech-tag">MySQL</span>
       </div>
       <div class="project-links">
-        <a class="project-link" href="https://mycitizen.ca/" target="_blank" rel="noopener noreferrer">Live ↗ mycitizen.ca</a>
-        <a class="project-link" href="https://ishare.my/" target="_blank" rel="noopener noreferrer">Live ↗ ishare.my</a>
+        <a class="project-link" href="https://pndkp.gov.pk/gis-hub/" target="_blank" rel="noopener noreferrer">Live ↗ pndkp.gov.pk/gis-hub</a>
       </div>
     </div>
     <div class="project-card">
@@ -637,11 +724,15 @@
     </div>
     <div class="project-card">
       <div class="project-num">05</div>
-      <div class="project-client"><img class="project-logo" src="assets/logos/xtech.svg" alt=""> 💼 Australia</div>
-      <div class="project-name">Perfex CRM + Support Board SaaS</div>
-      <div class="project-desc">Custom CRM automation &amp; PHP-based live chat/ticketing SaaS with chatbot workflows for client communication.</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/gfg.png" alt=""> 🌐 Malaysia / Canada</div>
+      <div class="project-name">AI-Integrated SaaS Platform</div>
+      <div class="project-desc">SaaS platforms with chatbot workflows and AI-powered business automation for property and citizen services.</div>
       <div class="project-tech">
-        <span class="tech-tag">PHP</span><span class="tech-tag">Laravel</span><span class="tech-tag">SaaS</span>
+        <span class="tech-tag">Laravel</span><span class="tech-tag">n8n</span><span class="tech-tag">OpenAI</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://mycitizen.ca/" target="_blank" rel="noopener noreferrer">Live ↗ mycitizen.ca</a>
+        <a class="project-link" href="https://ishare.my/" target="_blank" rel="noopener noreferrer">Live ↗ ishare.my</a>
       </div>
     </div>
     <div class="project-card">
@@ -658,18 +749,30 @@
     </div>
     <div class="project-card">
       <div class="project-num">07</div>
-      <div class="project-client"><img class="project-logo" src="assets/logos/gis-hub.png" alt=""> 🗺️ Khyber Pakhtunkhwa</div>
-      <div class="project-name">GIS Hub — P&amp;D Department KPK</div>
-      <div class="project-desc">Centralized GIS web portal for the Government of Khyber Pakhtunkhwa: scheme listing, spatial dashboards, MIS, and planning/monitoring tools used for provincial development decisions.</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/installment.svg" alt=""> 💳 Product</div>
+      <div class="project-name">Installment Management System</div>
+      <div class="project-desc">Laravel hire-purchase platform: customers, products, partners, guarantors, installment plans, recovery officers, and payment tracking with roles and reporting.</div>
       <div class="project-tech">
-        <span class="tech-tag">Laravel</span><span class="tech-tag">PHP</span><span class="tech-tag">GIS</span><span class="tech-tag">MySQL</span>
+        <span class="tech-tag">Laravel 11</span><span class="tech-tag">Tailwind</span><span class="tech-tag">MySQL</span><span class="tech-tag">Spatie</span>
       </div>
       <div class="project-links">
-        <a class="project-link" href="https://pndkp.gov.pk/gis-hub/" target="_blank" rel="noopener noreferrer">Live ↗ pndkp.gov.pk/gis-hub</a>
+        <a class="project-link" href="https://github.com/develoeprboy1990/installment-management" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
     <div class="project-card">
       <div class="project-num">08</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/xtech.svg" alt=""> 💼 Australia</div>
+      <div class="project-name">Perfex CRM + Support Board SaaS</div>
+      <div class="project-desc">Custom CRM automation &amp; PHP-based live chat/ticketing SaaS with chatbot workflows for client communication.</div>
+      <div class="project-tech">
+        <span class="tech-tag">PHP</span><span class="tech-tag">Laravel</span><span class="tech-tag">SaaS</span>
+      </div>
+      <div class="project-links">
+        <span class="project-note">Private / NDA</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">09</div>
       <div class="project-client"><img class="project-logo" src="assets/logos/akits.png" alt=""> 🏭 Thailand</div>
       <div class="project-name">Supply Chain &amp; ERP Systems</div>
       <div class="project-desc">GEMNET ERP for gemstone industry &amp; Supply Chain Management System for the wholesale food sector.</div>
@@ -681,12 +784,28 @@
       </div>
     </div>
     <div class="project-card">
-      <div class="project-num">09</div>
+      <div class="project-num">10</div>
       <div class="project-client"><img class="project-logo" src="assets/logos/aursoft.png" alt=""> 🏛️ Pakistan Gov</div>
       <div class="project-name">Government Digital Systems</div>
       <div class="project-desc">Grievance Redressal, HR Portal &amp; Service Desk for KPK &amp; FATA Secretariat — large-scale public systems beyond the GIS Hub platform.</div>
       <div class="project-tech">
         <span class="tech-tag">PHP</span><span class="tech-tag">CodeIgniter</span><span class="tech-tag">MySQL</span>
+      </div>
+      <div class="project-links">
+        <span class="project-note">Private / NDA</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">11</div>
+      <div class="project-client"><img class="project-logo" src="assets/logos/pitts-halal.svg" alt=""> 🍔 Pittsburgh</div>
+      <div class="project-name">PITTS HALAL BROTHERS Website</div>
+      <div class="project-desc">Two client-ready restaurant website mockups (signage vs menu-board) with the same 37-item menu — built for review and GitHub Pages comparison.</div>
+      <div class="project-tech">
+        <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">GitHub Pages</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://develoeprboy1990.github.io/pitts-halal-brothers/" target="_blank" rel="noopener noreferrer">Live ↗ GitHub Pages</a>
+        <a class="project-link" href="https://github.com/develoeprboy1990/pitts-halal-brothers" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </div>
@@ -699,14 +818,14 @@
     <div class="skill-group">
       <div class="skill-group-title">Backend</div>
       <div class="skill-item">PHP / Laravel</div>
-      <div class="skill-item">Node.js</div>
       <div class="skill-item">CodeIgniter</div>
-      <div class="skill-item">WordPress</div>
+      <div class="skill-item">REST APIs</div>
+      <div class="skill-item">MySQL / PostgreSQL</div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title">Frontend</div>
       <div class="skill-item">React.js / Next.js</div>
-      <div class="skill-item">Vue.js / Nuxt.js</div>
+      <div class="skill-item">Vue.js</div>
       <div class="skill-item">TypeScript</div>
       <div class="skill-item">Tailwind / Bootstrap</div>
     </div>
@@ -719,10 +838,9 @@
     </div>
     <div class="skill-group">
       <div class="skill-group-title">Data &amp; Tools</div>
-      <div class="skill-item">MySQL / PostgreSQL</div>
       <div class="skill-item">Git / GitHub</div>
-      <div class="skill-item">REST APIs</div>
-      <div class="skill-item">Figma (UI only)</div>
+      <div class="skill-item">GitHub Actions</div>
+      <div class="skill-item">Figma</div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title">DevOps</div>
@@ -744,8 +862,8 @@
         <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/eurofire.png" alt="EuroFire"></span>
         EuroFire / Seezo
       </div>
-      <div class="exp-role">Full Stack Developer</div>
-      <div class="exp-work">Perfex CRM ERP: accounting, inventory, PO/stock, HR/payroll, project dashboards</div>
+      <div class="exp-role">Full Stack Developer (Freelance)</div>
+      <div class="exp-work">Customer/vendor payments linked to invoices &amp; bills, project grouping, stock without double-count</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2025 – 2026</div>
@@ -753,17 +871,26 @@
         <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/golden-jewellers-gj.png" alt="Golden Jewellers"></span>
         Golden Jewellers, Peshawar
       </div>
-      <div class="exp-role">Full Stack Developer</div>
-      <div class="exp-work">Laravel POS, Next.js storefront, gold/silver invoices, inventory, mobile print</div>
+      <div class="exp-role">Full Stack Developer (Freelance)</div>
+      <div class="exp-work">Jewelry POS, gold-rate registers, old-gold purchase, attendance/salaries, storefront</div>
     </div>
     <div class="exp-row">
-      <div class="exp-year">2020 – 2025</div>
+      <div class="exp-year">2025 – 2026</div>
       <div class="exp-company">
-        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/gis-hub.png" alt="GIS Hub"></span>
-        GIS Hub — P&amp;D Department KPK
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/installment.svg" alt="Installment Management"></span>
+        Installment Management
       </div>
-      <div class="exp-role">Assistant Web Developer</div>
-      <div class="exp-work">Laravel GIS portal, MIS dashboards, scheme listing, and spatial tools for provincial planning</div>
+      <div class="exp-role">Full Stack Developer (Freelance)</div>
+      <div class="exp-work">Laravel hire-purchase system: plans, payments, partners, guarantors, recovery</div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-year">2026</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/pitts-halal.svg" alt="PITTS HALAL BROTHERS"></span>
+        PITTS HALAL BROTHERS
+      </div>
+      <div class="exp-role">Website / UI (Freelance)</div>
+      <div class="exp-work">Restaurant website mockups: signage and menu-board options for client review</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2024 – 2025</div>
@@ -772,7 +899,16 @@
         XTECH Global, Australia
       </div>
       <div class="exp-role">Full Stack Developer (Remote)</div>
-      <div class="exp-work">IPTV platform, SaaS systems, CRM customization</div>
+      <div class="exp-work">IPTV platform, SaaS, CRM — freelance alongside GIS Hub</div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-year">2020 – 2025</div>
+      <div class="exp-company">
+        <span class="exp-logo-wrap"><img class="exp-logo" src="assets/logos/gis-hub.png" alt="GIS Hub"></span>
+        GIS Hub — P&amp;D Department KPK
+      </div>
+      <div class="exp-role">Assistant Web Developer (Full-time)</div>
+      <div class="exp-work">Laravel GIS portal, MIS dashboards, scheme listing — remote freelance alongside from 2024</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2023 – 2024</div>
@@ -781,7 +917,7 @@
         GFG Property, Malaysia
       </div>
       <div class="exp-role">Full Stack Developer (Remote)</div>
-      <div class="exp-work">IoT PWA, Directory listing sites, Loan systems</div>
+      <div class="exp-work">IoT PWA, directory sites, loan systems — remote alongside GIS Hub</div>
     </div>
     <div class="exp-row">
       <div class="exp-year">2022 – 2023</div>
@@ -817,7 +953,7 @@
 <div class="cta-section">
   <div class="cta-left">
     <div class="cta-heading">Ready to work <span>together?</span></div>
-    <div class="cta-sub">Available for remote projects worldwide — US, UK, Gulf, and beyond</div>
+    <div class="cta-sub">Available for remote projects worldwide · Pakistan (PKT)</div>
   </div>
   <div class="cta-right">
     <a class="cta-btn" href="https://wa.me/923479806600" target="_blank" rel="noopener noreferrer">💬 WhatsApp: wa.me/923479806600</a>

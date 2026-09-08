@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Installment Management">
+  <rect width="64" height="64" rx="12" fill="#0f2744"/>
+  <rect x="12" y="14" width="40" height="36" rx="6" fill="#1c4a7a"/>
+  <path d="M20 28h24M20 36h16" stroke="#7ec8ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="44" cy="40" r="10" fill="#e56b1c"/>
+  <path d="M40 40h8M44 36v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
